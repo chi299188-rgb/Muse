@@ -45,7 +45,7 @@ node test/smoke.js                              # 另开终端跑全链路实测
 ## 其他部署方式(以后迁国内用)
 
 通用步骤:服务器装 Node≥20 → 传本目录 → `npm install --ignore-scripts --omit=dev` → 设 `HX_SECRET/HOST=0.0.0.0/PORT` 用 pm2 或 systemd 常驻 → Nginx/Caddy 反代到 8787 并签 HTTPS → 平台前端把接口地址指向 `https://你的域名`。
-也可用仓库内 `Dockerfile` 构建镜像跑,数据目录挂卷持久化。
+也可用仓库内 `Dockerfile` 构建镜像跑,数据目录挂卷持久化。注意 `Dockerfile` 里不写 `VOLUME`(Railway 不支持该指令会构建失败);Railway 在 Settings → Volumes 挂 `/app/data`,本地 Docker 用 `-v hx-data:/app/data`。
 备份:`data/db.json` 定时拷贝即可(上量后换数据库再做正规备份)。
 
 ## 已知边界(不糊弄)
