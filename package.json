@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"8.23.4"},"description":"HX喜欢游戏平台后端：注册登录/排行/平台成就/云存档/联机房间","engines":{"node":">=20"},"main":"src/server.js","name":"hx-server","private":true,"scripts":{"start":"node src/server.js","test":"node test/smoke.js"},"type":"commonjs","version":"0.1.0"}
